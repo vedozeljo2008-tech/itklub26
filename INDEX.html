@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Planner — Firebase Auth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SI · IV</span>
+        <span>Student Planner</span>
+      </div>
+
+      <div id="auth-controls" class="auth-controls">
+        <button id="google-btn" class="btn btn-google" type="button">
+          Prijavi se putem Googlea
+        </button>
+        <button id="facebook-btn" class="btn btn-facebook" type="button">
+          Facebook prijava
+        </button>
+        <button id="logout-btn" class="btn btn-outline" type="button" style="display: none;">
+          Odjava
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Javni / neprijavljeni prikaz -->
+    <section id="guest-section" class="card hero-card">
+      <h1>Organizuj zadatke, rokove i pripreme za nastavu</h1>
+      <p class="lead">
+        Jednostavna web aplikacija izrađena u HTML5, CSS3 i JavaScriptu uz Firebase autentifikaciju
+        i Cloud Firestore bazu podataka. Prijavi se da pristupiš svom ličnom planeru.
+      </p>
+      <div id="user-info" class="status-banner">Niste prijavljeni.</div>
+      <ul class="feature-list">
+        <li>Lični zadaci i rokovi vidljivi samo tebi nakon prijave</li>
+        <li>Označavanje završenih obaveza i brisanje stavki</li>
+        <li>Responzivan interfejs za računar i mobilne uređaje</li>
+      </ul>
+    </section>
+
+    <!-- Zaštićeni dio aplikacije (vidljiv samo nakon prijave) -->
+    <section id="protected-section" class="protected-section" style="display: none;">
+      <div class="card profile-card">
+        <div class="profile-meta">
+          <img id="user-avatar" class="avatar" src="" alt="Avatar korisnika" />
+          <div>
+            <div id="user-info-auth" class="welcome-text"></div>
+            <p class="muted">Zaštićeni prostor aktivnog korisnika</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <span id="total-count" class="stat-number">0</span>
+            <span class="stat-label">Ukupno</span>
+          </div>
+          <div class="stat-box">
+            <span id="done-count" class="stat-number">0</span>
+            <span class="stat-label">Završeno</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card planner-card">
+        <h2>Novi zadatak / rok</h2>
+        <form id="task-form" class="task-form">
+          <div class="form-group">
+            <label for="task-title">Naziv obaveze</label>
+            <input
+              id="task-title"
+              type="text"
+              placeholder="npr. Vježba iz baza podataka, Zadaća iz matematike..."
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-subject">Predmet / kategorija</label>
+              <select id="task-subject">
+                <option value="Softversko inženjerstvo">Softversko inženjerstvo</option>
+                <option value="Baze podataka">Baze podataka</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Ostalo">Ostalo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-due">Rok (datum)</label>
+              <input id="task-due" type="date" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Dodaj zadatak</button>
+        </form>
+      </div>
+
+      <div class="card tasks-card">
+        <div class="tasks-header">
+          <h2>Moji zadaci</h2>
+          <div class="filter-buttons">
+            <button type="button" class="chip active" data-filter="all">Svi</button>
+            <button type="button" class="chip" data-filter="active">Aktivni</button>
+            <button type="button" class="chip" data-filter="completed">Završeni</button>
+          </div>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
